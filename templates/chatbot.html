@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #c2e9fb, #a1c4fd);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .chat-container {
+            background-color: #fff;
+            padding: 20px 30px;
+            margin-top: 50px;
+            border-radius: 10px;
+            width: 600px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chat-box {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            margin: 10px 0;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: #d1e7ff;
+            align-self: flex-start;
+        }
+
+        .bot-message {
+            background-color: #d4edda;
+            align-self: flex-end;
+        }
+
+        .score {
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .clear-button {
+            background-color: #dc3545;
+        }
+
+        .clear-button:hover {
+            background-color: #b52d3b;
+        }
+
+        a {
+            text-align: center;
+            color: #007BFF;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        em {
+            display: block;
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h2>Welcome, {{ session['username'] }}</h2>
+
+        <div class="chat-box">
+            {% if user_input %}
+                <div class="message user-message">
+                    <strong>You:</strong> {{ user_input }}
+                </div>
+                <div class="message bot-message">
+                    <strong>Bot:</strong> {{ response }}
+                    <div class="score">
+                        VADER: {{ vader_score }} | TextBlob: {{ blob_score }}
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if message %}
+                <em>{{ message }}</em>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            <textarea name="message" rows="3" placeholder="Ask your question..."></textarea>
+            <button type="submit">Send</button>
+            <button type="submit" name="clear" value="1" class="clear-button">Clear History</button>
+            <a href="/logout">Logout</a>
+        </form>
+    </div>
+</body>
+</html>
